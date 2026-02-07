@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:pink;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:white;
+  padding:35px;
+  border-radius:25px;
+  width:90%;
+  max-width:720px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+h1,h2{color:#d6336c}
+
+input{
+  padding:12px;
+  width:80%;
+  border-radius:20px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  font-size:18px;
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.small{
+  font-size:12px;
+  background:#ccc;
+  color:black;
+}
+
+.page{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:pink;
+  justify-content:center;
+  align-items:center;
+}
+
+.page-content{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  max-width:760px;
+  text-align:center;
+}
+
+.page-content img{
+  width:240px;
+  border-radius:20px;
+  margin:15px 0;
+}
+
+.back{
+  background:#d6336c;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN BOX -->
+<div class="box" id="mainBox">
+  <h1>Enter the Secret Password 🔐</h1>
+  <input type="password" id="pass" placeholder="Password">
+  <br><br>
+  <button onclick="checkPassword()">Unlock 💖</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- DAY PAGE -->
+<div class="page" id="page">
+  <div class="page-content">
+    <h2 id="title"></h2>
+    <img id="img">
+    <p id="text"></p>
+    <button class="back" onclick="closePage()">Back 💗</button>
+  </div>
+</div>
+
+<script>
+/* CHANGE PASSWORD HERE */
+const PASSWORD = "luna<3leo";
+
+/* PASSWORD CHECK */
+function checkPassword(){
+  const input = document.getElementById("pass").value;
+  if(input === PASSWORD){
+    showValentineQuestion();
+  } else {
+    document.getElementById("error").innerText =
+      "Hint: something meaningful 💭";
+  }
+}
+
+/* VALENTINE QUESTION */
+function showValentineQuestion(){
+  document.getElementById("mainBox").innerHTML = `
+    <h1>Will you be my Valentine? 💖</h1>
+    <button onclick="showDays()">YES</button>
+    <button class="small">No</button>
+  `;
+}
+
+/* SHOW DAYS */
+function showDays(){
+  document.getElementById("mainBox").innerHTML = `
+    <h1>Valentine Week 💘</h1>
+
+    <button onclick="openPage('Rose Day 🌹','rose.jpg',rose)">Rose Day</button>
+    <button onclick="openPage('Propose Day 💍','propose.jpg',propose)">Propose Day</button>
+    <button onclick="openPage('Chocolate Day 🍫','chocolate.jpg',chocolate)">Chocolate Day</button>
+    <button onclick="openPage('Teddy Day 🧸','teddy.jpg',teddy)">Teddy Day</button>
+    <button onclick="openPage('Promise Day 🤝','promise.jpg',promise)">Promise Day</button>
+    <button onclick="openPage('Hug Day 🤗','hug.jpg',hug)">Hug Day</button>
+    <button onclick="openPage('Kiss Day 💋','kiss.jpg',kiss)">Kiss Day</button>
+    <button onclick="openPage('Valentine’s Day ❤️','valentine.jpg',valentine)">Valentine’s Day</button>
+
+    <hr>
+    <button onclick="openPage('One More Thing 💞','forever.jpg',forever)">
+      One More Thing…
+    </button>
+  `;
+}
+
+/* OPEN & CLOSE DAY PAGE */
+function openPage(t,i,m){
+  document.getElementById("title").innerText=t;
+  document.getElementById("img").src=i;
+  document.getElementById("text").innerText=m;
+  document.getElementById("page").style.display="flex";
+}
+function closePage(){
+  document.getElementById("page").style.display="none";
+}
+
+/* MESSAGES */
+const rose =
+"Like a rose, your presence brings calm, beauty, and a quiet warmth. You don’t need to try to stand out — you simply do. Every moment feels softer when you are around.";
+
+const propose =
+"Some feelings don’t need dramatic words. They grow naturally, built on trust, respect, and comfort. What matters most is the honesty behind them.";
+
+const chocolate =
+"Sweetness isn’t only in chocolates. It’s in shared laughs, small gestures, and moments that stay even after the day ends.";
+
+const teddy =
+"Comfort is rare, and some people bring it effortlessly. Just the thought of you has a way of making things feel lighter.";
+
+const promise =
+"Promises are not always spoken. Some are quietly kept through actions, care, and consistency.";
+
+const hug =
+"A hug doesn’t need words. It simply says you matter, you are safe, and you are valued.";
+
+const kiss =
+"Some moments don’t need explanation. They are remembered because of how they felt.";
+
+const valentine =
+"Valentine’s Day is just a reminder — feelings that truly matter exist every single day.";
+
+const forever =
+"This page is not for a day or a week. It’s a reminder that some connections are meant to stay, grow, and matter in ways words can’t fully explain. Ye sab to AI ke help se kiya h ab thoda fully mere words suno - Me manta hu ki kabhi kabhi ya mostly mujhe processing me bahut time lagta h but I always try to understand you and make you feel good happy and comfortable . Mere intensions kabhi kharab nhi hote fir bhi kabhi galtiyan ho jati h but i will always try to dont repeat them and I love you so much Neha my cute little baby . Mujhe acha lagta h jab tu meree sath hoti h and we act like babies specially you ek choti bachi ban jati h but bahut acha lagta h and how extremly cute tu h vo to btane ki zaroorat nhi h . And I aways want to talk to you for hours non stop bcuz around you everything feels good sari tensions gayab ho jati h and me to pura khus hojata hu and mera din sahi ho jata h . I dont know how you feel so I will wait for your reply . And jab bhi me flirt karta hu tu use bakwas hi bol deti h but sirf tere sath baat karne me naturally ye sab lines ati h  and through it try to light up the bad mood of you . Vaise at starting I personally dont like people calling us samsung and nokia but jab vo log connection ki baat karte h it gives a good feeling inside . ho sakta h tujhe pasand na ho but fir bhi thik h and or bhi kafi kuch baat karni h tujhse vo apan kisi din ache se karteh jab dono free honge . baki jald hi milenge baby 😘 and one more thing if me tujhe baby bolu to calega ki tujhe acha nhi lagta?";
+</script>
+
+</body>
+</html>
